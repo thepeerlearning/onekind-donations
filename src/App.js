@@ -1,5 +1,7 @@
 import { useState } from "react"
 
+const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:4242"
+
 function OneKindDonations() {
   const [donationType, setDonationType] = useState("Health")
   const [amountOption, setAmountOption] = useState("100")
@@ -7,6 +9,9 @@ function OneKindDonations() {
   const [frequency, setFrequency] = useState("monthly")
   const [isProcessing, setIsProcessing] = useState(false)
   const [status, setStatus] = useState("")
+
+  const isSuccessPage =
+    typeof window !== "undefined" && window.location.pathname === "/success"
 
   const handleClear = () => {
     setDonationType("Health")
@@ -21,14 +26,11 @@ function OneKindDonations() {
     setStatus("Connecting to payment provider…")
 
     try {
-      const res = await fetch(
-        "http://localhost:4242/api/create-checkout-session",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        }
-      )
+      const res = await fetch(`${API_BASE_URL}/api/create-checkout-session`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      })
 
       if (!res.ok) {
         const errorData = await res.json().catch(() => ({}))
@@ -40,13 +42,14 @@ function OneKindDonations() {
       const data = await res.json()
 
       if (data.checkoutUrl) {
-        window.location.href = data.checkoutUrl
         handleClear()
+        window.location.href = data.checkoutUrl
       } else {
-        setStatus("No checkout URL returned from server.")
+        setStatus("❌ sNo checkout URL returned from server.")
       }
     } catch (error) {
-      setStatus("Something went wrong. Please try again.")
+      console.error("Stripe call failed:", error)
+      setStatus("❌ Something went wrong. Please try again.")
     } finally {
       setIsProcessing(false)
     }
@@ -54,6 +57,7 @@ function OneKindDonations() {
 
   const handleSubmit = (e) => {
     e.preventDefault()
+    setStatus("")
 
     const finalAmount =
       amountOption === "custom"
@@ -61,7 +65,9 @@ function OneKindDonations() {
         : Number(amountOption)
 
     if (!finalAmount || finalAmount <= 0) {
-      alert("Please choose a donation amount or enter a valid custom amount.")
+      setStatus(
+        "❌ Please choose a donation amount or enter a valid custom amount."
+      )
       return
     }
 
@@ -72,6 +78,31 @@ function OneKindDonations() {
     }
 
     handleStripeCheckout(payload)
+  }
+
+  // SUCCESS PAGE VIEW
+  if (isSuccessPage) {
+    return (
+      <div className="app-wrapper">
+        <div className="success-card">
+          <div className="success-icon">✓</div>
+          <h1 className="success-title">Thank you for your donation!</h1>
+          <p className="success-text">
+            Your payment was successful. Your kindness is helping to change
+            lives. You can safely close this page or go back to make another
+            donation.
+          </p>
+          <button
+            className="success-button"
+            onClick={() => {
+              window.location.href = "/"
+            }}
+          >
+            Back to OneKind Donations
+          </button>
+        </div>
+      </div>
+    )
   }
 
   return (
