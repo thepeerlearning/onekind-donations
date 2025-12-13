@@ -10,9 +10,6 @@ function OneKindDonations() {
   const [isProcessing, setIsProcessing] = useState(false)
   const [status, setStatus] = useState("")
 
-  const isSuccessPage =
-    typeof window !== "undefined" && window.location.pathname === "/success"
-
   const handleClear = () => {
     setDonationType("Health")
     setAmountOption("100")
@@ -45,7 +42,7 @@ function OneKindDonations() {
         handleClear()
         window.location.href = data.checkoutUrl
       } else {
-        setStatus("❌ sNo checkout URL returned from server.")
+        setStatus("❌ No checkout URL returned from server.")
       }
     } catch (error) {
       console.error("Stripe call failed:", error)
@@ -80,31 +77,6 @@ function OneKindDonations() {
     handleStripeCheckout(payload)
   }
 
-  // SUCCESS PAGE VIEW
-  if (isSuccessPage) {
-    return (
-      <div className="app-wrapper">
-        <div className="success-card">
-          <div className="success-icon">✓</div>
-          <h1 className="success-title">Thank you for your donation!</h1>
-          <p className="success-text">
-            Your payment was successful. Your kindness is helping to change
-            lives. You can safely close this page or go back to make another
-            donation.
-          </p>
-          <button
-            className="success-button"
-            onClick={() => {
-              window.location.href = "/"
-            }}
-          >
-            Back to OneKind Donations
-          </button>
-        </div>
-      </div>
-    )
-  }
-
   return (
     <div className="app-wrapper">
       <div className="donation-card">
@@ -120,8 +92,6 @@ function OneKindDonations() {
             </p>
           </div>
         </div>
-
-        {/* RIGHT PANEL / FORM */}
         <div className="right-panel">
           <div>
             <h1 className="app-title">OneKind Donations</h1>
@@ -132,7 +102,6 @@ function OneKindDonations() {
           </div>
 
           <form className="donation-form" onSubmit={handleSubmit}>
-            {/* Donation type */}
             <div className="form-group">
               <label htmlFor="donation-type" className="form-label">
                 Choose a donation type
@@ -150,8 +119,6 @@ function OneKindDonations() {
                   <option value="Food & Shelter">Food &amp; Shelter</option>
                   <option value="Emergency Relief">Emergency Relief</option>
                 </select>
-
-                {/* Custom arrow */}
                 <span className="select-arrow" aria-hidden="true">
                   <svg
                     width="14"
@@ -168,8 +135,6 @@ function OneKindDonations() {
                 </span>
               </div>
             </div>
-
-            {/* Donation amount */}
             <div className="form-group">
               <p className="form-group-label">Choose a donation amount</p>
               <div className="form-group-col">
@@ -207,8 +172,6 @@ function OneKindDonations() {
                     <span>$150</span>
                   </label>
                 </div>
-
-                {/* Custom amount */}
                 <div className="radio-custom">
                   <span
                     className={`custom-amount-link ${
@@ -233,7 +196,6 @@ function OneKindDonations() {
               </div>
             </div>
 
-            {/* Donation frequency */}
             <div className="form-group">
               <p className="form-group-label">Choose a donation frequency</p>
               <div className="frequency-row">
@@ -269,7 +231,6 @@ function OneKindDonations() {
               </div>
             </div>
 
-            {/* Buttons */}
             <div className="button-row">
               <button
                 type="button"
@@ -288,7 +249,6 @@ function OneKindDonations() {
               </button>
             </div>
 
-            {/* Status message */}
             {status && (
               <p
                 className={`status-message ${

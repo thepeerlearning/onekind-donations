@@ -30,7 +30,12 @@ body {
   background-position: center;
   background-repeat: no-repeat;
   backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
 }
+
 .app-wrapper {
   width: 100%;
   min-height: 100vh;
@@ -39,7 +44,6 @@ body {
   justify-content: center;
   align-items: center;
 }
-
 .donation-card {
   max-width: 1080px;
   width: 100%;
@@ -519,16 +523,18 @@ input[type="radio"]:checked {
   .left-overlay-text p {
     font-size: 26px;
   }
+
   .button-row {
     flex-direction: column-reverse;
     gap: 16px;
-    margin-top: 10;
+    margin-top: 10px;
   }
 
   .btn {
     width: 100%;
     justify-content: center;
   }
+
   .app-wrapper {
     padding: 16px;
   }
