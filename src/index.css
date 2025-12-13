@@ -438,6 +438,69 @@ input[type="radio"]:checked {
 .success-button:hover {
   opacity: 0.9;
 }
+.status-card {
+  max-width: 540px;
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.2);
+}
+
+.status-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+/* Green-ish for success, red-ish for cancel */
+.status-icon-success {
+  border: 2px solid #16a34a;
+  color: #16a34a;
+}
+
+.status-icon-cancel {
+  border: 2px solid #ff475d;
+  color: #ff475d;
+}
+
+.status-title {
+  margin: 0 0 12px;
+  font-size: 28px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.status-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #4b5563;
+}
+
+.status-button {
+  margin-top: 24px;
+  min-width: 220px;
+  height: 48px;
+  border-radius: 6px;
+  border: none;
+  background-color: #ff475d;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.status-button:hover {
+  opacity: 0.9;
+}
 @media (max-width: 768px) {
   .donation-card {
     grid-template-columns: 1fr;

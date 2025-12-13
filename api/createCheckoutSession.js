@@ -35,8 +35,8 @@ export async function createCheckoutSession(req, res) {
           quantity: 1,
         },
       ],
-      success_url: `${FRONTEND_URL}`,
-      cancel_url: `${FRONTEND_URL}`,
+      success_url: `${FRONTEND_URL}/success`,
+      cancel_url: `${FRONTEND_URL}/cancel`,
     })
 
     res.json({ checkoutUrl: session.url })
